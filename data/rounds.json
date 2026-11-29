@@ -1,5 +1,5 @@
 {
- "observed": "2026-11-25",
+ "observed": "2026-11-26",
  "dhw_method": "site (8 weeks, no 1°C cut-off)",
  "sites": [
   {
@@ -7,8 +7,8 @@
    "ja": "串本",
    "en": "Kushimoto",
    "lat": "33.5°N",
-   "date": "2026-11-25",
-   "sst": 22.8,
+   "date": "2026-11-26",
+   "sst": 22.7,
    "anomaly": 0.6,
    "mmm": 27.7,
    "dhw": 0.0,
@@ -18,10 +18,9 @@
    "status": "normal",
    "status_ja": "平常",
    "status_en": "Normal",
-   "finding_ja": "平年より0.6℃高い。この1週間で1.5℃低下。",
-   "finding_en": "0.6°c above normal; down 1.5°c this week.",
+   "finding_ja": "平年より0.6℃高い。この1週間で1.4℃低下。",
+   "finding_en": "0.6°c above normal; down 1.4°c this week.",
    "spark": [
-    27.26,
     27.65,
     27.32,
     27.4,
@@ -80,7 +79,8 @@
     22.29,
     21.8,
     22.95,
-    22.8
+    22.8,
+    22.71
    ]
   },
   {
@@ -88,21 +88,20 @@
    "ja": "小笠原",
    "en": "Ogasawara",
    "lat": "27.1°N",
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "sst": 25.2,
-   "anomaly": 0.3,
+   "anomaly": 0.4,
    "mmm": 27.9,
-   "dhw": 0.5,
-   "dhw_week_ago": 0.9,
+   "dhw": 0.4,
+   "dhw_week_ago": 0.8,
    "days30": 11,
    "hot_year": 2026,
    "status": "normal",
    "status_ja": "平常",
    "status_en": "Normal",
-   "finding_ja": "平年より0.3℃高い。この1週間で0.6℃低下。",
-   "finding_en": "0.3°c above normal; down 0.6°c this week.",
+   "finding_ja": "平年より0.4℃高い。この1週間で0.4℃低下。",
+   "finding_en": "0.4°c above normal; down 0.4°c this week.",
    "spark": [
-    28.51,
     28.57,
     28.05,
     28.09,
@@ -161,7 +160,8 @@
     25.34,
     25.44,
     25.45,
-    25.16
+    25.16,
+    25.23
    ]
   },
   {
@@ -169,8 +169,8 @@
    "ja": "奄美",
    "en": "Amami",
    "lat": "28.2°N",
-   "date": "2026-11-25",
-   "sst": 25.4,
+   "date": "2026-11-26",
+   "sst": 25.3,
    "anomaly": 0.8,
    "mmm": 28.0,
    "dhw": 0.1,
@@ -183,7 +183,6 @@
    "finding_ja": "平年より0.8℃高い。この1週間で0.4℃低下。",
    "finding_en": "0.8°c above normal; down 0.4°c this week.",
    "spark": [
-    28.22,
     28.0,
     27.81,
     27.58,
@@ -242,7 +241,8 @@
     25.13,
     25.19,
     25.3,
-    25.35
+    25.35,
+    25.32
    ]
   },
   {
@@ -250,9 +250,9 @@
    "ja": "瀬底",
    "en": "Sesoko",
    "lat": "26.6°N",
-   "date": "2026-11-25",
-   "sst": 25.0,
-   "anomaly": -0.3,
+   "date": "2026-11-26",
+   "sst": 24.4,
+   "anomaly": -0.8,
    "mmm": 28.5,
    "dhw": 0.1,
    "dhw_week_ago": 0.2,
@@ -261,10 +261,9 @@
    "status": "normal",
    "status_ja": "平常",
    "status_en": "Normal",
-   "finding_ja": "平年より0.3℃低い。この1週間で0.3℃低下。",
-   "finding_en": "0.3°c below normal; down 0.3°c this week.",
+   "finding_ja": "平年より0.8℃低い。この1週間で1.3℃低下。",
+   "finding_en": "0.8°c below normal; down 1.3°c this week.",
    "spark": [
-    29.51,
     28.47,
     28.42,
     28.21,
@@ -323,7 +322,8 @@
     25.1,
     25.12,
     25.02,
-    24.96
+    24.96,
+    24.39
    ]
   },
   {
@@ -331,9 +331,9 @@
    "ja": "万座",
    "en": "Manza",
    "lat": "26.5°N",
-   "date": "2026-11-25",
-   "sst": 25.0,
-   "anomaly": 0.2,
+   "date": "2026-11-26",
+   "sst": 24.6,
+   "anomaly": -0.2,
    "mmm": 28.5,
    "dhw": 0.2,
    "dhw_week_ago": 0.5,
@@ -342,10 +342,9 @@
    "status": "normal",
    "status_ja": "平常",
    "status_en": "Normal",
-   "finding_ja": "平年より0.2℃高い。この1週間で0.2℃低下。",
-   "finding_en": "0.2°c above normal; down 0.2°c this week.",
+   "finding_ja": "平年より0.2℃低い。この1週間で1.1℃低下。",
+   "finding_en": "0.2°c below normal; down 1.1°c this week.",
    "spark": [
-    29.62,
     28.44,
     28.55,
     28.4,
@@ -404,7 +403,8 @@
     25.0,
     25.06,
     25.07,
-    25.04
+    25.04,
+    24.55
    ]
   },
   {
@@ -412,9 +412,9 @@
    "ja": "慶良間",
    "en": "Kerama",
    "lat": "26.2°N",
-   "date": "2026-11-25",
-   "sst": 25.3,
-   "anomaly": 0.1,
+   "date": "2026-11-26",
+   "sst": 25.1,
+   "anomaly": -0.1,
    "mmm": 28.5,
    "dhw": 0.3,
    "dhw_week_ago": 0.6,
@@ -423,10 +423,9 @@
    "status": "normal",
    "status_ja": "平常",
    "status_en": "Normal",
-   "finding_ja": "平年並み。この1週間で0.1℃低下。",
-   "finding_en": "Close to normal; down 0.1°c this week.",
+   "finding_ja": "平年並み。この1週間で0.6℃低下。",
+   "finding_en": "Close to normal; down 0.6°c this week.",
    "spark": [
-    29.43,
     28.62,
     28.67,
     28.69,
@@ -485,7 +484,8 @@
     25.27,
     25.28,
     25.36,
-    25.33
+    25.33,
+    25.06
    ]
   },
   {
@@ -493,21 +493,20 @@
    "ja": "石西礁湖",
    "en": "Sekisei Lagoon",
    "lat": "24.3°N",
-   "date": "2026-11-25",
-   "sst": 25.9,
-   "anomaly": 0.2,
+   "date": "2026-11-26",
+   "sst": 25.8,
+   "anomaly": 0.1,
    "mmm": 29.1,
-   "dhw": 0.2,
+   "dhw": 0.1,
    "dhw_week_ago": 0.3,
    "days30": 12,
    "hot_year": 2026,
    "status": "normal",
    "status_ja": "平常",
    "status_en": "Normal",
-   "finding_ja": "平年より0.2℃高い。この1週間で0.3℃上昇。",
-   "finding_en": "0.2°c above normal; up 0.3°c this week.",
+   "finding_ja": "平年並み。この1週間で0.2℃低下。",
+   "finding_en": "Close to normal; down 0.2°c this week.",
    "spark": [
-    28.87,
     29.36,
     29.42,
     29.38,
@@ -566,9 +565,10 @@
     26.31,
     26.13,
     25.72,
-    25.95
+    25.95,
+    25.8
    ]
   }
  ],
- "updated": "2026-11-28"
+ "updated": "2026-11-29"
 }
