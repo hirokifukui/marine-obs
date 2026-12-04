@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "SSTカード用データ（月別比較）",
-    "generated_at": "2026-12-03",
+    "generated_at": "2026-12-04",
     "sites": [
       "kushimoto",
       "ogasawara",
@@ -10,11 +10,11 @@
     "generator": "scripts/build_site_data.py"
   },
   "latest": {
-    "kushimoto": 21.6,
-    "ogasawara": 24.7,
-    "manza": 24.6,
-    "observed": "2026-11-28",
-    "published": "2026-12-03"
+    "kushimoto": 21.1,
+    "ogasawara": 25.1,
+    "manza": 24.2,
+    "observed": "2026-12-01",
+    "published": "2026-12-04"
   },
   "chart": {
     "labels": [
@@ -61,8 +61,8 @@
         28.7,
         27.5,
         26.4,
-        23.8,
-        null
+        23.7,
+        21.1
       ],
       "mmm": 27.5
     },
@@ -92,8 +92,8 @@
         27.7,
         28.3,
         27.3,
-        25.6,
-        null
+        25.5,
+        25.1
       ],
       "mmm": 28.0
     },
@@ -124,7 +124,7 @@
         28.4,
         27.8,
         25.6,
-        null
+        24.2
       ],
       "mmm": 29.0
     }
