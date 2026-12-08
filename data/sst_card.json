@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "SSTカード用データ（月別比較）",
-    "generated_at": "2026-12-07",
+    "generated_at": "2026-12-08",
     "sites": [
       "kushimoto",
       "ogasawara",
@@ -14,7 +14,7 @@
     "ogasawara": 25.1,
     "manza": 24.1,
     "observed": "2026-12-03",
-    "published": "2026-12-07"
+    "published": "2026-12-08"
   },
   "chart": {
     "labels": [
