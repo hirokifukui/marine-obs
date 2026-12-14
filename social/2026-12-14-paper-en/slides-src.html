@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+:root{--paper:#F2F5F4;--ink:#1C2427;--soft:#435257;--faint:#6A787C;--ai:#1E3A5C;--deep:#14283F;--rule:#C6D1D4;--asagi:#3A8790;--coral:#BF3F46}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:'Source Sans 3',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;background:var(--paper)}
+.slide{width:1080px;height:1350px;position:relative;display:none;overflow:hidden}
+.slide.on{display:block}
+.pad{position:absolute;left:96px;right:96px}
+.foot{position:absolute;left:96px;right:96px;bottom:72px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--faint);border-top:1px solid var(--rule);padding-top:22px}
+.foot b{font-family:'Source Serif 4',serif;font-weight:600;color:var(--ai);font-size:25px}
+.kicker{font-size:22px;color:var(--coral);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+h2{font-family:'Source Serif 4',serif;font-weight:600;font-size:64px;line-height:1.14;color:var(--deep);letter-spacing:-.01em;margin-top:20px}
+.sub{font-size:28px;color:var(--soft);margin-top:22px;line-height:1.45}
+
+/* cover */
+#p0{background:#FBFBF9}
+#p0 .topbar{position:absolute;left:0;right:0;top:0;height:18px;background:var(--coral)}
+#p0 .jr{position:absolute;left:96px;right:96px;top:110px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:22px}
+#p0 .jr b{font-family:'Source Serif 4',serif;font-weight:600;font-size:34px}
+#p0 .jr span{font-size:24px;color:var(--faint)}
+#p0 .type{position:absolute;left:96px;top:226px;font-size:24px;color:var(--coral);font-weight:600;letter-spacing:.02em}
+#p0 .new{position:absolute;right:96px;top:220px;font-size:20px;font-weight:600;letter-spacing:.12em;color:#fff;background:var(--deep);padding:8px 16px}
+#p0 .ttl{position:absolute;left:96px;right:96px;top:285px;font-family:'Source Serif 4',serif;font-weight:600;font-size:70px;line-height:1.12;color:var(--deep);letter-spacing:-.01em}
+#p0 .au{position:absolute;left:96px;right:96px;top:660px;font-size:30px}
+#p0 .au small{display:block;font-size:22px;color:var(--faint);margin-top:8px}
+#p0 .abs{position:absolute;left:96px;right:96px;top:800px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:38px 0;display:grid;grid-template-columns:1fr 300px;gap:44px;align-items:center}
+#p0 .abs .lead{font-family:'Source Serif 4',serif;font-weight:600;font-size:44px;line-height:1.22;color:var(--ink)}
+#p0 .mini{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+#p0 .mini i{width:30px;height:30px;border-radius:50%;background:var(--coral);display:block}
+#p0 .mini i.o{background:none;border:2px solid var(--faint)}
+#p0 .mini-cap{font-size:19px;color:var(--faint);margin-top:14px;line-height:1.4}
+#p0 .doi{position:absolute;left:96px;right:96px;bottom:84px;display:flex;justify-content:space-between;align-items:center;font-size:23px;color:var(--faint)}
+#p0 .doi .oa{color:var(--asagi);font-weight:600}
+
+#p3 svg.fig{position:absolute;left:96px;top:450px;width:888px;height:700px}
+.dots{position:absolute;left:96px;right:96px;top:500px;display:grid;grid-template-columns:repeat(13,1fr);gap:22px 18px}
+.dot{width:52px;height:52px;border-radius:50%;background:var(--coral)}
+.dot.out{background:none;border:3px solid var(--faint)}
+.big{position:absolute;left:96px;right:96px;top:720px}
+.big .n{font-family:'Source Serif 4',serif;font-weight:600;font-size:190px;line-height:1;color:var(--coral);letter-spacing:-.02em}
+.big .n small{font-size:72px;color:var(--soft);font-weight:400;margin-left:8px}
+.big p{font-size:32px;line-height:1.5;margin-top:26px}
+.bars{position:absolute;left:96px;right:96px;top:480px}
+.bar{display:grid;grid-template-columns:330px 1fr 120px;align-items:center;gap:24px;margin-bottom:34px}
+.bar .lab{font-size:23px;line-height:1.35;color:var(--soft)}
+.bar .lab b{display:block;font-family:'Source Serif 4',serif;font-size:32px;color:var(--deep);font-weight:600}
+.track{height:54px;background:#E3E9EA;position:relative}
+.fill{position:absolute;left:0;top:0;bottom:0}
+.val{font-family:'Source Serif 4',serif;font-weight:600;font-size:46px;text-align:right}
+.chance{position:absolute;top:-14px;bottom:-14px;border-left:2px dotted var(--faint)}
+.axisnote{font-size:21px;color:var(--faint);margin:-16px 0 0 354px;line-height:1.5}
+.share{position:absolute;left:96px;right:96px;top:830px;border-top:2px solid var(--deep);padding-top:34px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.share .pct{font-family:'Source Serif 4',serif;font-weight:600;font-size:128px;color:var(--deep);line-height:1}
+.share p{font-size:31px;line-height:1.45}
+
+/* read */
+#p6{background:var(--deep);color:var(--paper)}
+#p6 .kicker{color:#E07A80}
+#p6 h2{color:var(--paper)}
+#p6 .cite{position:absolute;left:96px;right:96px;top:470px;font-size:30px;line-height:1.55;border-top:1px solid rgba(242,245,244,.25);padding-top:40px}
+#p6 .cite i{font-family:'Source Serif 4',serif}
+#p6 .rows{position:absolute;left:96px;right:96px;top:800px}
+#p6 .row{display:grid;grid-template-columns:260px 1fr;padding:26px 0;border-top:1px solid rgba(242,245,244,.2);font-size:28px}
+#p6 .row span{opacity:.6}
+#p6 .row b{font-family:'Source Serif 4',serif;font-weight:600;font-size:32px}
+</style></head><body>
+
+<section class="slide" id="p0">
+  <div class="topbar"></div>
+  <div class="jr"><b>Frontiers in Marine Science</b><span>2026 · Vol. 13 · 1835611</span></div>
+  <div class="type">Brief Research Report</div>
+  <div class="new">NEW PAPER</div>
+  <div class="ttl">The thermal gap constraint: why satellite degree heating weeks fail where reefs need them most</div>
+  <div class="au">Hiroki Fukui<small>marine-obs.org</small></div>
+  <div class="abs">
+    <div class="lead">Corals bleach before the alarm sounds.</div>
+    <div><div class="mini" id="mini"></div><div class="mini-cap">24 of 26 severe bleaching cases in Japan stayed below the alert level</div></div>
+  </div>
+  <div class="doi"><span>doi:10.3389/fmars.2026.1835611</span><span class="oa">Open access</span></div>
+</section>
+
+<section class="slide" id="p3">
+  <div class="pad" style="top:110px">
+    <div class="kicker">The mechanism</div>
+    <h2>The warmer the baseline, the less room heat stress has to build.</h2>
+  </div>
+  <svg class="fig" viewBox="0 0 888 700" font-family="Source Sans 3, sans-serif">
+    <line x1="40" y1="120" x2="860" y2="120" stroke="#BF3F46" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="40" y="96" font-size="26" fill="#BF3F46" font-weight="600">Summer ceiling — sea temperature rarely goes higher</text>
+    <rect x="110" y="120" width="250" height="330" fill="#3A8790" opacity="0.16"/>
+    <rect x="110" y="450" width="250" height="200" fill="#1E3A5C"/>
+    <text x="235" y="560" text-anchor="middle" font-size="27" fill="#F2F5F4" font-weight="600">Normal summer</text>
+    <text x="235" y="596" text-anchor="middle" font-size="22" fill="#F2F5F4" opacity=".8">baseline (MMM)</text>
+    <line x1="235" y1="440" x2="235" y2="134" stroke="#3A8790" stroke-width="3"/>
+    <path d="M222 150 L235 128 L248 150" fill="#3A8790"/>
+    <text x="235" y="270" text-anchor="middle" font-size="27" fill="#2A6870" font-weight="600">Plenty of room</text>
+    <text x="235" y="306" text-anchor="middle" font-size="22" fill="#2A6870">DHW reaches the alert</text>
+    <text x="235" y="694" text-anchor="middle" font-size="27" fill="#1C2427" font-weight="600">Cooler reef</text>
+    <rect x="528" y="120" width="250" height="72" fill="#BF3F46" opacity="0.16"/>
+    <rect x="528" y="192" width="250" height="458" fill="#14283F"/>
+    <text x="653" y="166" text-anchor="middle" font-size="24" fill="#BF3F46" font-weight="600">Almost no room</text>
+    <text x="653" y="252" text-anchor="middle" font-size="22" fill="#F2F5F4" opacity=".85">DHW never reaches it</text>
+    <text x="653" y="430" text-anchor="middle" font-size="27" fill="#F2F5F4" font-weight="600">Normal summer</text>
+    <text x="653" y="466" text-anchor="middle" font-size="22" fill="#F2F5F4" opacity=".8">baseline (MMM)</text>
+    <text x="653" y="612" text-anchor="middle" font-size="22" fill="#F2F5F4" opacity=".7">above ~28.5 °C</text>
+    <text x="653" y="694" text-anchor="middle" font-size="27" fill="#1C2427" font-weight="600">Warmer reef</text>
+  </svg>
+  <div class="foot"><span>DHW = heat above the normal summer maximum, accumulated over weeks</span><b>marine-obs.org</b></div>
+</section>
+
+<section class="slide" id="p4">
+  <div class="pad" style="top:110px">
+    <div class="kicker">Evidence from Japan</div>
+    <h2>Most severe bleaching happened below the alert level.</h2>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="big">
+    <div class="n">24<small>/ 26</small></div>
+    <p>24 of 26 severe-bleaching observations (≥50% bleached) occurred while DHW was still below 4, NOAA’s bleaching-warning threshold.</p>
+  </div>
+  <div class="foot"><span>Japan Ministry of the Environment, Monitoring Site 1000 · 26 sites, 5 years</span><b>marine-obs.org</b></div>
+</section>
+
+<section class="slide" id="p5">
+  <div class="pad" style="top:110px">
+    <div class="kicker">What works instead</div>
+    <h2>Look at the temperature itself, not the anomaly.</h2>
+  </div>
+  <div class="bars">
+    <div class="bar"><div class="lab"><b>DHW</b>heat above normal</div><div class="track"><div class="fill" style="width:62.4%;background:#BF3F46"></div><div class="chance" style="left:50%"></div></div><div class="val" style="color:#BF3F46">0.62</div></div>
+    <div class="bar"><div class="lab"><b>Absolute index</b>heat above 30 °C</div><div class="track"><div class="fill" style="width:88.4%;background:#1E3A5C"></div><div class="chance" style="left:50%"></div></div><div class="val" style="color:#1E3A5C">0.88</div></div>
+    <div class="axisnote">Skill at predicting ≥50% bleaching at Japanese sites (AUC).<br>Dotted line = chance.</div>
+  </div>
+  <div class="share">
+    <div class="pct">63%</div>
+    <div><p>of the world’s reef area lies in this “thermal gap”, where the standard alert struggles to fire.</p></div>
+  </div>
+  <div class="foot"><span>Fukui 2026, Frontiers in Marine Science</span><b>marine-obs.org</b></div>
+</section>
+
+<section class="slide" id="p6">
+  <div class="pad" style="top:110px">
+    <div class="kicker">Read the paper</div>
+    <h2>Open access.<br>Code and data included.</h2>
+  </div>
+  <div class="cite">Fukui H. (2026) <i>The thermal gap constraint: why satellite degree heating weeks fail where reefs need them most.</i> Frontiers in Marine Science 13: 1835611.</div>
+  <div class="rows">
+    <div class="row"><span>DOI</span><b>10.3389/fmars.2026.1835611</b></div>
+    <div class="row"><span>Code &amp; data</span><b>marine-obs.org</b></div>
+    <div class="row"><span>Link</span><b>in bio</b></div>
+  </div>
+</section>
+
+<script>
+const m=document.getElementById('mini');for(let i=0;i<26;i++){const e=document.createElement('i');if(i>=24)e.className='o';m.appendChild(e);}
+const d=document.getElementById('dots');for(let i=0;i<26;i++){const e=document.createElement('div');e.className='dot'+(i>=24?' out':'');d.appendChild(e);}
+document.getElementById((location.hash||'#p0').slice(1)).classList.add('on');
+</script>
+</body></html>

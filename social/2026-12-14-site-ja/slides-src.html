@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+:root{--navy:#14283F;--paper:#F2F5F4;--coral:#E07A80}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--navy)}
+body{font-family:'Source Sans 3','Noto Sans JP',sans-serif;color:var(--paper);-webkit-font-smoothing:antialiased}
+.slide{width:1080px;height:1350px;position:relative;display:none;overflow:hidden;background:var(--navy)}
+.slide.on{display:block}
+.brand{position:absolute;left:80px;top:70px;display:flex;align-items:center;gap:16px;font-family:'Source Serif 4',serif;font-weight:600;font-size:28px}
+.brand svg{width:44px;height:44px}
+.num{position:absolute;right:80px;top:80px;font-size:22px;opacity:.55;letter-spacing:.08em}
+.head{position:absolute;left:80px;right:80px;top:150px}
+.kick{font-size:23px;letter-spacing:.12em;color:var(--coral);font-weight:500;font-family:'Noto Sans JP',sans-serif}
+.en{font-family:'Shippori Mincho',serif;font-size:44px;line-height:1.4;margin-top:16px;font-weight:600;letter-spacing:.03em}
+.ja{font-family:'Shippori Mincho',serif;font-size:27px;opacity:.78;margin-top:12px;letter-spacing:.04em}
+.card{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);background:#fff}
+.bar{height:52px;background:#E6ECEE;display:flex;align-items:center;padding:0 20px;gap:9px}
+.bar i{width:13px;height:13px;border-radius:50%;background:#C3CDD1;display:block}
+.bar .url{margin-left:18px;flex:1;height:32px;border-radius:16px;background:#fff;color:#435257;font-size:19px;display:flex;align-items:center;padding-left:18px;font-family:'Source Sans 3',sans-serif}
+.bar .url b{color:#14283F;font-weight:600}
+.card img{display:block;width:100%}
+.foot{position:absolute;left:80px;right:80px;bottom:56px;display:flex;justify-content:space-between;align-items:baseline;font-size:21px;opacity:.6}
+.foot b{font-family:'Source Serif 4',serif;font-weight:600;font-size:26px;opacity:1}
+/* cover */
+#s1 .head{top:170px}
+#s1 .en{font-size:66px;line-height:1.35}
+#s1 .ja{font-size:34px;margin-top:22px}
+#s1 .card .fade{position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(rgba(20,40,63,0),var(--navy))}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="mk" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13.5" fill="none" stroke="#F2F5F4" stroke-width="1.8"/><path d="M6 11.5 Q11 8.5 16 11.5 T26 11.5" fill="none" stroke="#F2F5F4" stroke-width="1.6"/><path d="M4.5 16.5 Q10 13.5 16 16.5 T27.5 16.5" fill="none" stroke="#E07A80" stroke-width="1.8"/><path d="M6 21.5 Q11 18.5 16 21.5 T26 21.5" fill="none" stroke="#F2F5F4" stroke-width="1.6"/></symbol>
+</defs></svg>
+
+<section class="slide" id="s1">
+  <div class="brand"><svg><use href="#mk"/></svg>海洋の徴候</div>
+  <div class="head">
+    <div class="kick">marine-obs.org</div>
+    <div class="en">日本の7つのサンゴ礁を、<br>毎日回診する。</div>
+  </div>
+  <div class="card" style="top:520px;width:800px;height:880px">
+    <div class="bar"><i></i><i></i><i></i><div class="url"><b>marine-obs.org</b></div></div>
+    <img src="clipsja/home_cover.png"><div class="fade"></div>
+  </div>
+</section>
+
+<section class="slide" id="s2" data-img="home_cards" data-kick="毎日の回診" data-en="水温、平年との差、熱ストレス、<br>60日の推移を礁ごとに。" data-ja=""></section>
+<section class="slide" id="s3" data-img="home_onna" data-kick="予測" data-en="来夏の白化リスクと、<br>次のサンゴ産卵の時刻。" data-ja=""></section>
+<section class="slide" id="s4" data-img="spawn" data-kick="産卵予測" data-en="月と日没と闇の長さが、<br>産卵の夜を決める。" data-ja=""></section>
+<section class="slide" id="s5" data-img="bleach" data-kick="白化の記録" data-en="1998年以降、日本で起きた<br>7回の大規模白化。" data-ja=""></section>
+<section class="slide" id="s6" data-img="home_research" data-kick="研究" data-en="数字の背景にある論文。<br>コードとデータもサイトから。" data-ja=""></section>
+
+<script>
+const sizes={home_cards:[1290,1827],home_onna:[1290,1578],spawn:[1290,1430],bleach:[1290,1480],home_research:[1290,1197]};
+const ids=['s1','s2','s3','s4','s5','s6'];
+document.querySelectorAll('section[data-img]').forEach(s=>{
+  const [w,h]=sizes[s.dataset.img];
+  const top=430, bottom=1350-130, maxH=bottom-top-52, maxW=880;
+  let cw=maxW, ch=cw*h/w; if(ch>maxH){ch=maxH;cw=ch*w/h}
+  const y=top+(maxH+52-(ch+52))/2;
+  s.innerHTML=`<div class="brand"><svg><use href="#mk"/></svg>海洋の徴候</div>
+  <div class="head"><div class="kick">${s.dataset.kick}</div><div class="en">${s.dataset.en}</div></div>
+  <div class="card" style="top:${y}px;width:${cw}px"><div class="bar"><i></i><i></i><i></i><div class="url"><b>marine-obs.org</b></div></div><img src="clipsja/${s.dataset.img}.png"></div>
+  <div class="foot"><span>サイトの実際の画面</span><b>marine-obs.org</b></div>`;
+});
+ids.forEach((id,i)=>{const n=document.createElement('div');n.className='num';n.textContent=String(i+1).padStart(2,'0')+' / 06';document.getElementById(id).appendChild(n)});
+document.getElementById((location.hash||'#s1').slice(1)).classList.add('on');
+</script>
+</body></html>
